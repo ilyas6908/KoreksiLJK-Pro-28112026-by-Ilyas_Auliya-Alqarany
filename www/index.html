@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>KoreksiLJK Pro — Scanner LJK Kamera &amp; Analisis Butir Soal</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div id="toastBox" class="toast-box" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- SIDEBAR (Tablet & Desktop >= 768px) -->
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M14 17l2.5 2.5L21 15"/></svg>
+        </div>
+        <div>
+          <strong>KoreksiLJK Pro</strong>
+          <span>SMP Negeri 1 Gondang</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <button type="button" class="side-link active" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="side-link" data-nav="scan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>
+          <span>Scan LJK Kamera</span>
+        </button>
+        <button type="button" class="side-link" data-nav="nilai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>Rekap Nilai</span>
+        </button>
+        <button type="button" class="side-link" data-nav="analisis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/></svg>
+          <span>Analisis Butir Soal</span>
+        </button>
+        <div class="nav-divider">Persiapan &amp; Master</div>
+        <button type="button" class="side-link" data-nav="ujian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Sesi Ujian &amp; Kunci</span>
+        </button>
+        <button type="button" class="side-link" data-nav="cetak">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>Cetak LJK Pintar</span>
+        </button>
+        <button type="button" class="side-link" data-nav="siswa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>753 Siswa Nyata</span>
+        </button>
+        <button type="button" class="side-link" data-nav="pengaturan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Profil &amp; APK</span>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="mobile-logo">KL</span>
+          <div>
+            <h1>KoreksiLJK Pro</h1>
+            <small>100% Offline OMR &middot; SMPN 1 Gondang</small>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="offline-pill">Offline Ready</span>
+          <button type="button" id="btnForceRefresh" class="btn-icon" title="Segarkan Data Lokal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="flow-stepper" aria-label="Alur Kerja Aplikasi">
+          <button type="button" class="flow-step" data-nav="ujian"><span>1</span> Ujian &amp; Kunci</button>
+          <button type="button" class="flow-step" data-nav="cetak"><span>2</span> Cetak LJK</button>
+          <button type="button" class="flow-step" data-nav="scan"><span>3</span> Scan Kamera</button>
+          <button type="button" class="flow-step" data-nav="nilai"><span>4</span> Rekap &amp; Katrol</button>
+          <button type="button" class="flow-step" data-nav="analisis"><span>5</span> Analisis Butir</button>
+        </div>
+
+        <!-- VIEW 1: BERANDA -->
+        <section class="app-view active" data-view="dashboard">
+          <div class="view-head">
+            <div>
+              <h2>Ringkasan Koreksi &amp; Data Sekolah</h2>
+              <p>Semua 753 data siswa nyata telah terpasang tanpa data dummy.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-nav="scan">Mulai Scan LJK</button>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">Total Siswa Nyata</span>
+              <strong class="metric-val" id="dashTotalSiswa">753</strong>
+              <span class="metric-sub" id="dashTotalKelas">24 Rombel</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Sesi Ujian</span>
+              <strong class="metric-val" id="dashTotalUjian">0</strong>
+              <span class="metric-sub">Tersimpan Offline</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">LJK Terscan</span>
+              <strong class="metric-val" id="dashTotalScan">0</strong>
+              <span class="metric-sub">Pada Ujian Aktif</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Rata-rata / Tuntas</span>
+              <strong class="metric-val" id="dashMean">-</strong>
+              <span class="metric-sub">Ketuntasan: <b id="dashKetuntasan">-</b></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Sesi Ujian Aktif</h3>
+              <select class="input exam-selector-sync" aria-label="Pilih Sesi Ujian Aktif"></select>
+            </div>
+            <div id="dashActiveExamInfo"></div>
+            <div class="quick-actions-grid">
+              <button type="button" class="quick-tile" data-nav="ujian">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Buat Ujian &amp; Kunci</span>
+              </button>
+              <button type="button" class="quick-tile" data-nav="cetak">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+                <span>Cetak LJK Pintar A4</span>
+              </button>
+              <button type="button" class="quick-tile" data-nav="analisis">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/></svg>
+                <span>Analisis Psikometri</span>
+              </button>
+              <button type="button" class="quick-tile" data-nav="siswa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                <span>Direktori 753 Siswa</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Scan Terbaru</h3>
+              <button type="button" class="btn btn-sm btn-secondary" data-nav="nilai">Lihat Semua</button>
+            </div>
+            <div id="dashRecentScans" class="recent-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: SCAN LJK KAMERA -->
+        <section class="app-view" data-view="scan">
+          <div class="view-head">
+            <div>
+              <h2>Scanner Kamera LJK Offline</h2>
+              <p>Arahkan 4 kotak sudut LJK ke bingkai kamera, atau pakai Foto Native / Simulasi.</p>
+            </div>
+          </div>
+
+          <div id="scanNoExamWarning" class="card warning-card" style="display:none">
+            <h3>Belum Ada Sesi Ujian</h3>
+            <p>Buat sesi ujian dan kunci jawaban terlebih dahulu sebelum memindai lembar jawaban.</p>
+            <button type="button" class="btn btn-primary" data-nav="ujian">Buat Ujian Sekarang</button>
+          </div>
+
+          <div id="scanWorkspace">
+            <div class="card">
+              <div class="form-row-2">
+                <div>
+                  <label class="lbl" for="scanExamSel">Ujian Aktif</label>
+                  <select id="scanExamSel" class="input exam-selector-sync"></select>
+                </div>
+                <div>
+                  <label class="lbl" for="scanPaketOverride">Paket Soal</label>
+                  <select id="scanPaketOverride" class="input"></select>
+                </div>
+              </div>
+              <label class="switch-row">
+                <input type="checkbox" id="batchModeToggle" />
+                <span>Mode Batch Beruntun (Simpan otomatis jika 4 sudut, siswa &amp; seluruh nomor terbaca jelas)</span>
+              </label>
+            </div>
+
+            <div class="card scanner-card">
+              <div id="cameraPlaceholder" class="camera-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>
+                <p>Aktifkan kamera langsung atau ambil foto LJK dari kamera HP Android Anda.</p>
+              </div>
+              <div id="cameraVideoWrap" class="camera-video-wrap" style="display:none">
+                <video id="cameraVideo" playsinline muted></video>
+                <div class="viewfinder-guide">
+                  <span class="vf-corner tl"></span>
+                  <span class="vf-corner tr"></span>
+                  <span class="vf-corner bl"></span>
+                  <span class="vf-corner br"></span>
+                </div>
+              </div>
+
+              <div class="camera-controls">
+                <button type="button" id="btnStartCamera" class="btn btn-primary">Buka Kamera Live</button>
+                <button type="button" id="btnStopCamera" class="btn btn-secondary" style="display:none">Tutup Kamera</button>
+                <button type="button" id="btnTorchToggle" class="btn btn-secondary" style="display:none">Senter</button>
+                <button type="button" id="btnSnapCamera" class="btn btn-success" disabled>Jepret &amp; Koreksi</button>
+                <label class="btn btn-secondary file-btn">
+                  Ambil Foto / Galeri
+                  <input type="file" id="nativeCameraInput" accept="image/*" capture="environment" />
+                </label>
+              </div>
+
+              <div class="sim-bar">
+                <select id="simStudentSelect" class="input" aria-label="Pilih siswa simulasi"></select>
+                <button type="button" id="btnSimulateScan" class="btn btn-outline">Uji Simulasi LJK Nyata</button>
+              </div>
+            </div>
+
+            <!-- REVIEW & KOREKSI SENTUH MANUAL -->
+            <div id="scanReviewPanel" class="card review-panel" style="display:none">
+              <div class="card-head">
+                <h3>Verifikasi &amp; Koreksi Sentuh</h3>
+                <button type="button" id="btnToggleCornerMode" class="btn btn-sm btn-secondary">Sesuaikan 4 Sudut</button>
+              </div>
+
+              <div class="review-layout">
+                <div class="review-canvas-wrap">
+                  <canvas id="scanPreviewCanvas"></canvas>
+                </div>
+                <div class="review-side">
+                  <div class="score-summary-box">
+                    <div class="score-big" id="reviewScoreVal">0</div>
+                    <div>
+                      <span id="reviewStatusBadge" class="badge badge-green">TUNTAS</span>
+                      <div id="reviewCorrectVal" class="score-detail">0 Benar</div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="lbl" for="reviewClassFilter">Filter Kelas / Identitas Siswa (753 Data Nyata)</label>
+                    <div class="form-row-2">
+                      <select id="reviewClassFilter" class="input" aria-label="Filter kelas siswa"></select>
+                      <select id="reviewStudentSelect" class="input"></select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="lbl" for="reviewPaketSelect">Paket Soal</label>
+                    <select id="reviewPaketSelect" class="input"></select>
+                  </div>
+
+                  <p class="hint-text">Ketuk bulatan di bawah bila ada kertas sobek atau arsiran tipis yang perlu diperbaiki manual:</p>
+                  <div id="touchCorrectionGrid" class="touch-grid"></div>
+
+                  <div class="review-actions">
+                    <button type="button" id="btnSavePendingScan" class="btn btn-success">Simpan Hasil Koreksi</button>
+                    <button type="button" id="btnDiscardPendingScan" class="btn btn-secondary">Batal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: REKAP NILAI -->
+        <section class="app-view" data-view="nilai">
+          <div class="view-head">
+            <div>
+              <h2>Rekap Nilai &amp; Status Remedial</h2>
+              <p>Data nilai peserta per kelas (VII-A s.d. IX-H) beserta bukti audit LJK.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" id="btnExportRemedialPdf" class="btn btn-outline">Program Remedial PDF</button>
+              <button type="button" id="btnExportNilaiCsv" class="btn btn-secondary">Ekspor CSV/Excel</button>
+              <button type="button" id="btnExportPdfResmi" class="btn btn-primary">Cetak Laporan PDF</button>
+            </div>
+          </div>
+
+          <div class="card katrol-card">
+            <div class="card-head">
+              <h3>Katrol Nilai Cerdas (Penyesuaian Otomatis)</h3>
+              <label class="switch-inline"><input type="checkbox" id="katrolEnableToggle" /> <span>Aktifkan Katrol</span></label>
+            </div>
+            <div class="form-grid-3">
+              <div>
+                <label class="lbl" for="katrolMethodSelect">Metode Katrol</label>
+                <select id="katrolMethodSelect" class="input">
+                  <option value="linear_minmax">Linear Min–Max (Skala Target)</option>
+                  <option value="fixed_boost">Tambah Poin Tetap (+Delta)</option>
+                  <option value="sqrt_curve">Kurva Pangkat / Akar</option>
+                  <option value="kkm_floor">Angkat Menuju KKTP</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" id="katrolParamLabel" for="katrolParamInput">Nilai Min Target</label>
+                <input id="katrolParamInput" type="number" step="0.05" value="68" class="input" />
+              </div>
+              <div id="katrolMaxWrap">
+                <label class="lbl" for="katrolTargetMaxInput">Nilai Max Target</label>
+                <input id="katrolTargetMaxInput" type="number" value="100" class="input" />
+              </div>
+              <div class="katrol-apply-wrap">
+                <button type="button" id="btnApplyKatrol" class="btn btn-primary">Terapkan Katrol</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="filter-grid">
+              <select id="nilaiExamSel" class="input exam-selector-sync"></select>
+              <select id="nilaiFilterKelas" class="input"></select>
+              <select id="nilaiFilterStatus" class="input">
+                <option value="SEMUA">Semua Status</option>
+                <option value="TUNTAS">Tuntas</option>
+                <option value="REMEDIAL">Remedial</option>
+              </select>
+              <input type="search" id="nilaiSearchInput" class="input" placeholder="Cari nama, NIS, kode..." />
+            </div>
+
+            <div class="metrics-grid metrics-4">
+              <div class="metric-card compact"><span class="metric-label">Ditampilkan</span><strong class="metric-val" id="nilaiStatCount">0</strong></div>
+              <div class="metric-card compact"><span class="metric-label">Rata-rata</span><strong class="metric-val" id="nilaiStatMean">0</strong></div>
+              <div class="metric-card compact"><span class="metric-label">Tuntas</span><strong class="metric-val text-green" id="nilaiStatTuntas">0</strong></div>
+              <div class="metric-card compact"><span class="metric-label">Remedial</span><strong class="metric-val text-red" id="nilaiStatRemedial">0</strong></div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="c">#</th>
+                    <th>Peserta Didik</th>
+                    <th class="c">Kelas</th>
+                    <th class="c">B / S</th>
+                    <th class="c">Nilai</th>
+                    <th class="c">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="nilaiTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar">
+              <button type="button" id="nilaiPrevPage" class="btn btn-sm btn-secondary">Sebelumnya</button>
+              <span id="nilaiPageInfo">Hal 1 / 1</span>
+              <button type="button" id="nilaiNextPage" class="btn btn-sm btn-secondary">Berikutnya</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: ANALISIS BUTIR SOAL -->
+        <section class="app-view" data-view="analisis">
+          <div class="view-head">
+            <div>
+              <h2>Analisis Psikometri Butir Soal</h2>
+              <p>Kesukaran (P), Daya Pembeda (D), Efektivitas Pengecoh, dan Reliabilitas KR-20.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" id="btnExportAnalisisCsv" class="btn btn-secondary">Ekspor CSV</button>
+              <button type="button" id="btnExportAnalisisPdf" class="btn btn-primary">Cetak PDF</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="filter-grid">
+              <select id="analisisExamSel" class="input exam-selector-sync"></select>
+              <select id="analisisFilterPaket" class="input"></select>
+              <select id="analisisFilterKelas" class="input"></select>
+            </div>
+          </div>
+
+          <div class="metrics-grid metrics-4">
+            <div class="metric-card"><span class="metric-label">Peserta Dianalisis</span><strong class="metric-val" id="anTotalPeserta">0</strong><span class="metric-sub">Lembar Terscan</span></div>
+            <div class="metric-card"><span class="metric-label">Mean / Median</span><strong class="metric-val" id="anMeanMedian">0 / 0</strong><span class="metric-sub" id="anStdDev">SD: 0</span></div>
+            <div class="metric-card"><span class="metric-label">Reliabilitas KR-20</span><strong class="metric-val" id="anKr20">-</strong><span class="metric-sub" id="anKr20Label">-</span></div>
+            <div class="metric-card"><span class="metric-label">Kualitas Butir</span><strong class="metric-val val-sm" id="anCatCounts">-</strong><span class="metric-sub">Baik / Revisi / Jelek</span></div>
+          </div>
+
+          <div class="card">
+            <h3>Sebaran Nilai Peserta</h3>
+            <div id="analisisHistogramBox"></div>
+          </div>
+
+          <div class="card">
+            <h3>Rincian Psikometri Tiap Butir Soal</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="c">No</th>
+                    <th class="c">Benar</th>
+                    <th class="c">Kesukaran (P)</th>
+                    <th class="c">Daya Pembeda (D)</th>
+                    <th>Distribusi Pengecoh</th>
+                    <th class="c">Rekomendasi</th>
+                  </tr>
+                </thead>
+                <tbody id="analisisTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SESI UJIAN & KUNCI -->
+        <section class="app-view" data-view="ujian">
+          <div class="view-head">
+            <div>
+              <h2>Sesi Ujian &amp; Kunci Jawaban</h2>
+              <p>Mendukung 5–100 soal, opsi A–D / A–E, PG Kompleks 1–4, dan hingga 4 paket soal (A/B/C/D).</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" id="btnOpenPhotoWizard" class="btn btn-success">Insert Template Kustom (Foto Kunci LJK)</button>
+              <button type="button" id="btnPresetAsasMojokerto" class="btn btn-outline">Preset ASAS (30 PG + 10 PGK)</button>
+              <button type="button" id="btnNewExam" class="btn btn-primary">+ Ujian Baru</button>
+            </div>
+          </div>
+
+          <div id="examPostSaveBanner" class="next-step-banner" style="display:none">
+            <div>
+              <strong id="examSavedTitle">Sesi ujian tersimpan!</strong>
+              <span>Langkah berikutnya: cetak LJK ber-barcode atau langsung scan kamera.</span>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-sm btn-secondary" data-nav="cetak">2. Cetak LJK</button>
+              <button type="button" class="btn btn-sm btn-primary" data-nav="scan">3. Scan LJK Kamera</button>
+            </div>
+          </div>
+
+          <div id="examFormCard" class="card exam-form-card">
+            <div class="card-head">
+              <div class="form-mode-title">
+                <h3 id="examFormTitleText">Konfigurasi Ujian &amp; Kunci Jawaban</h3>
+                <span id="examFormModeBadge" class="badge badge-blue">Mode: Ujian Baru</span>
+              </div>
+              <button type="button" id="btnToggleExamForm" class="btn btn-sm btn-secondary">Sembunyikan Form</button>
+            </div>
+            <div class="form-grid-3">
+              <div><label class="lbl" for="examFormId">Kode Ujian (Otomatis)</label><input id="examFormId" class="input" readonly /></div>
+              <div><label class="lbl" for="examFormJudul">Nama Ujian *</label><input id="examFormJudul" class="input" placeholder="Misal: ASAS Ganjil Bahasa Indonesia" /></div>
+              <div><label class="lbl" for="examFormMapel">Mata Pelajaran</label><input id="examFormMapel" class="input" placeholder="Bahasa Indonesia" /></div>
+              <div><label class="lbl" for="examFormGuru">Guru Pengampu</label><input id="examFormGuru" class="input" /></div>
+              <div>
+                <label class="lbl" for="examFormJumlahSoal">Jumlah Soal (5–100)</label>
+                <input id="examFormJumlahSoal" type="number" min="5" max="100" value="40" class="input" />
+              </div>
+              <div>
+                <label class="lbl" for="examFormJumlahOpsi">Jumlah Pilihan</label>
+                <select id="examFormJumlahOpsi" class="input">
+                  <option value="4">4 Pilihan (A–D)</option>
+                  <option value="5">5 Pilihan (A–E)</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="examFormJumlahPaket">Jumlah Paket</label>
+                <select id="examFormJumlahPaket" class="input">
+                  <option value="1">1 Paket (A)</option>
+                  <option value="2">2 Paket (A &amp; B)</option>
+                  <option value="3">3 Paket (A, B, C)</option>
+                  <option value="4">4 Paket (A, B, C, D)</option>
+                </select>
+              </div>
+              <div><label class="lbl" for="examFormKktp">Batas KKTP/KKM</label><input id="examFormKktp" type="number" min="0" max="100" value="75" class="input" /></div>
+              <div><label class="lbl" for="examFormPgKompleksMulai">PG Kompleks Mulai No. (0=Nonaktif)</label><input id="examFormPgKompleksMulai" type="number" min="0" max="100" value="0" class="input" /></div>
+              <div><label class="lbl" for="examFormBobotBenar">Bobot Benar</label><input id="examFormBobotBenar" type="number" step="0.5" value="1" class="input" /></div>
+              <div><label class="lbl" for="examFormBobotSalah">Bobot Salah (0 / -)</label><input id="examFormBobotSalah" type="number" step="0.25" value="0" class="input" /></div>
+              <div><label class="lbl" for="examFormBobotKosong">Bobot Kosong</label><input id="examFormBobotKosong" type="number" step="0.25" value="0" class="input" /></div>
+            </div>
+
+            <div class="key-editor-head">
+              <div id="keyPaketTabs" class="tab-pills"></div>
+              <button type="button" id="btnScanKeyMaster" class="btn btn-sm btn-outline">Scan Kunci dari Kamera</button>
+            </div>
+
+            <div class="quick-key-bar">
+              <input id="keyQuickString" class="input" placeholder="Ketik cepat kunci misal ABCDABCD..." />
+              <button type="button" id="btnApplyQuickKey" class="btn btn-secondary">Terapkan Teks Kunci</button>
+            </div>
+
+            <div id="keyGridBox" class="touch-grid key-grid"></div>
+
+            <div class="form-footer">
+              <button type="button" id="btnSaveExam" class="btn btn-primary">Simpan Sesi Ujian &amp; Kunci</button>
+            </div>
+          </div>
+
+          <div id="ujianListBox" class="exam-cards-grid"></div>
+        </section>
+
+        <!-- VIEW 6: CETAK LJK PINTAR -->
+        <section class="app-view" data-view="cetak">
+          <div class="view-head">
+            <div>
+              <h2>Generator Cetak LJK Pintar A4</h2>
+              <p>Otomatis menyisipkan 4 penanda sudut kalibrasi &amp; barcode identitas masing-masing siswa.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="form-grid-3">
+              <div><label class="lbl" for="cetakExamSel">Ujian</label><select id="cetakExamSel" class="input exam-selector-sync"></select></div>
+              <div>
+                <label class="lbl" for="cetakModeSelect">Mode Cetak</label>
+                <select id="cetakModeSelect" class="input">
+                  <option value="KELAS">Per Kelas (Semua Siswa Kelas)</option>
+                  <option value="SISWA">Satu Siswa Tertentu</option>
+                  <option value="BLANKO">Blanko Umum (Tanpa Nama)</option>
+                </select>
+              </div>
+              <div id="cetakKelasWrap"><label class="lbl" for="cetakKelasSelect">Pilih Kelas</label><select id="cetakKelasSelect" class="input"></select></div>
+              <div id="cetakSiswaWrap" style="display:none"><label class="lbl" for="cetakSiswaSelect">Pilih Siswa</label><select id="cetakSiswaSelect" class="input"></select></div>
+            </div>
+            <p id="cetakPreviewNote" class="hint-text"></p>
+            <div class="head-actions">
+              <button type="button" id="btnPrintLjkPdf" class="btn btn-primary">Cetak / Simpan PDF (A4)</button>
+              <button type="button" id="btnDownloadLjkPng" class="btn btn-secondary">Unduh Contoh Gambar PNG</button>
+            </div>
+          </div>
+
+          <div class="card preview-a4-card">
+            <canvas id="cetakPreviewCanvas"></canvas>
+          </div>
+        </section>
+
+        <!-- VIEW 7: DATA 753 SISWA NYATA -->
+        <section class="app-view" data-view="siswa">
+          <div class="view-head">
+            <div>
+              <h2>Database 753 Siswa Nyata</h2>
+              <p id="siswaTotalCount">753 Siswa Nyata SMP Negeri 1 Gondang</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" id="btnOpenAddStudent" class="btn btn-primary">+ Tambah Siswa</button>
+              <label class="btn btn-secondary file-btn">
+                Impor CSV
+                <input type="file" id="importSiswaCsvInput" accept=".csv,text/csv" />
+              </label>
+              <button type="button" id="btnExportSiswaCsv" class="btn btn-secondary">Unduh CSV</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="filter-grid">
+              <select id="siswaFilterKelas" class="input"></select>
+              <input type="search" id="siswaSearchInput" class="input" placeholder="Cari nama, NIS, atau NISN..." />
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th class="c">ID</th>
+                    <th>Nama / NIS / NISN</th>
+                    <th class="c">Kelas</th>
+                    <th class="c">L/P</th>
+                    <th>No HP Wali</th>
+                    <th class="c">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="siswaTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="pagination-bar">
+              <button type="button" id="siswaPrevPage" class="btn btn-sm btn-secondary">Sebelumnya</button>
+              <span id="siswaPageInfo">Hal 1 / 1</span>
+              <button type="button" id="siswaNextPage" class="btn btn-sm btn-secondary">Berikutnya</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: PENGATURAN, BACKUP & APK -->
+        <section class="app-view" data-view="pengaturan">
+          <div class="view-head">
+            <div>
+              <h2>Profil Sekolah, Backup &amp; Aplikasi Android</h2>
+              <p>Pengaturan kop laporan resmi, pencadangan data, dan instalasi ke HP Android.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Profil Sekolah &amp; Penanda Tangan Laporan</h3>
+            <div class="form-grid-3">
+              <div><label class="lbl" for="profNamaSekolah">Nama Sekolah</label><input id="profNamaSekolah" class="input" /></div>
+              <div><label class="lbl" for="profAlamat">Alamat</label><input id="profAlamat" class="input" /></div>
+              <div><label class="lbl" for="profKepsek">Kepala Sekolah</label><input id="profKepsek" class="input" /></div>
+              <div><label class="lbl" for="profNipKepsek">NIP Kepala Sekolah</label><input id="profNipKepsek" class="input" /></div>
+              <div><label class="lbl" for="profGuru">Guru Default</label><input id="profGuru" class="input" /></div>
+              <div><label class="lbl" for="profNipGuru">NIP Guru Default</label><input id="profNipGuru" class="input" /></div>
+              <div><label class="lbl" for="profGeminiApiKey">Gemini API Key (Opsional untuk Foto Bebas)</label><input id="profGeminiApiKey" type="password" class="input" placeholder="AIza... (tersimpan lokal di perangkat)" /></div>
+            </div>
+            <div class="form-footer">
+              <button type="button" id="btnSaveProfile" class="btn btn-primary">Simpan Profil Sekolah</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Backup &amp; Pulihkan Database Lokal</h3>
+            <p class="hint-text">Seluruh data ujian, kunci, hasil scan, dan 753 siswa disimpan offline di perangkat. Cadangkan berkala ke file JSON.</p>
+            <div class="head-actions">
+              <button type="button" id="btnBackupJson" class="btn btn-primary">Unduh Backup JSON</button>
+              <label class="btn btn-secondary file-btn">
+                Pulihkan Backup JSON
+                <input type="file" id="restoreJsonInput" accept=".json,application/json" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Status Platform &amp; Izin Kamera Android 13+</h3>
+            <div class="metrics-grid metrics-2" style="margin-bottom:10px">
+              <div class="metric-card compact"><span class="metric-label">Mode Berjalan</span><strong class="metric-val" id="androidPlatformBadge">Web App</strong></div>
+              <div class="metric-card compact"><span class="metric-label">Kamera &amp; Galeri Android</span><strong class="metric-val text-green" id="androidCameraStatus">Siap</strong></div>
+            </div>
+            <p class="hint-text">Konfigurasi Capacitor Android 6 (<code>id.sch.smpn1gondang.koreksiljk</code>) dengan izin <code>CAMERA</code>, <code>FLASHLIGHT</code>, dan <code>READ_MEDIA_IMAGES</code> siap dibangun menjadi APK otomatis lewat workflow GitHub Actions (<code>.github/workflows/build-apk.yml</code>), atau dijalankan sebagai PWA Offline.</p>
+            <div class="head-actions">
+              <button type="button" id="btnCheckAndroidCamera" class="btn btn-primary">Uji Izin Kamera &amp; Galeri</button>
+              <button type="button" id="btnInstallPwa" class="btn btn-success" style="display:none">Install Aplikasi ke Android Sekarang</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION (Mobile-First < 768px) -->
+  <nav class="bottom-nav" aria-label="Navigasi Bawah">
+    <button type="button" class="bnav-item active" data-nav="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="scan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg>
+      <span>Scan LJK</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="analisis">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-7"/></svg>
+      <span>Analisis</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="nilai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      <span>Nilai</span>
+    </button>
+    <button type="button" id="btnMoreDrawer" class="bnav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+      <span>Lainnya</span>
+    </button>
+  </nav>
+
+  <!-- OVERFLOW DRAWER MOBILE -->
+  <div id="moreDrawer" class="drawer-wrap">
+    <div id="moreBackdrop" class="drawer-backdrop"></div>
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <strong>Menu Lainnya</strong>
+        <button type="button" id="btnCloseDrawer" class="btn-icon-sm">Tutup</button>
+      </div>
+      <div class="drawer-grid">
+        <button type="button" class="drawer-tile" data-nav="ujian">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Sesi Ujian &amp; Kunci</span>
+        </button>
+        <button type="button" class="drawer-tile" data-nav="cetak">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7"/><rect x="6" y="14" width="12" height="8"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></svg>
+          <span>Cetak LJK Pintar</span>
+        </button>
+        <button type="button" class="drawer-tile" data-nav="siswa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          <span>753 Siswa Nyata</span>
+        </button>
+        <button type="button" class="drawer-tile" data-nav="pengaturan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          <span>Profil &amp; APK</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL HASIL SCAN -->
+  <div id="scanDetailModal" class="modal-backdrop">
+    <div class="modal-box" id="scanDetailBody"></div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT SISWA -->
+  <div id="studentModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>Data Siswa</h3>
+      <div class="form-grid-2">
+        <div><label class="lbl" for="stuFormNis">NIS</label><input id="stuFormNis" class="input" /></div>
+        <div><label class="lbl" for="stuFormNisn">NISN (10 Digit)</label><input id="stuFormNisn" class="input" /></div>
+        <div><label class="lbl" for="stuFormNama">Nama Lengkap</label><input id="stuFormNama" class="input" /></div>
+        <div><label class="lbl" for="stuFormKelas">Kelas</label><input id="stuFormKelas" class="input" /></div>
+        <div><label class="lbl" for="stuFormJk">Jenis Kelamin</label><select id="stuFormJk" class="input"><option value="L">L</option><option value="P">P</option></select></div>
+        <div><label class="lbl" for="stuFormHp">No HP Wali</label><input id="stuFormHp" class="input" /></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="btnSaveStudentForm" class="btn btn-primary">Simpan</button>
+        <button type="button" id="btnCloseStudentModal" class="btn btn-secondary">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL WIZARD FOTO KUNCI LJK -->
+  <div id="photoWizardModal" class="modal-backdrop">
+    <div class="modal-box modal-wide">
+      <div class="card-head">
+        <div>
+          <h3>Insert Template Kustom (Foto Kunci LJK)</h3>
+          <p class="hint-text" style="margin:0">Ekstrak struktur bagian soal &amp; seluruh kunci jawaban objektif otomatis dari foto.</p>
+        </div>
+        <button type="button" id="btnClosePhotoWizard" class="btn-icon-sm">Tutup</button>
+      </div>
+
+      <div class="wiz-steps">
+        <div class="wiz-step-pill active" data-wstep="1">1. Foto Kunci LJK</div>
+        <div class="wiz-step-pill" data-wstep="2">2. Ekstrak Otomatis</div>
+        <div class="wiz-step-pill" data-wstep="3">3. Tinjau Kunci &amp; Simpan</div>
+      </div>
+
+      <div id="wizStep1">
+        <p id="wizModeHint" class="hint-text"></p>
+        <div id="wizCamWrap" class="wiz-cam-wrap" style="display:none">
+          <video id="wizCameraVideo" playsinline muted></video>
+          <button type="button" id="btnWizSnapCam" class="btn btn-success">Ambil Foto Kunci Ini</button>
+        </div>
+        <div class="wiz-actions-grid">
+          <label class="btn btn-primary file-btn">
+            Foto Pakai Kamera HP
+            <input type="file" id="wizFileCamera" accept="image/*" capture="environment" />
+          </label>
+          <label class="btn btn-secondary file-btn">
+            Pilih Foto dari Galeri
+            <input type="file" id="wizFileGallery" accept="image/*" />
+          </label>
+          <button type="button" id="btnWizStartCam" class="btn btn-secondary">Buka Kamera Live</button>
+          <button type="button" id="btnWizRotate" class="btn btn-secondary">Putar Foto (<span id="wizRotateBadge">0°</span>)</button>
+        </div>
+        <div class="sim-bar">
+          <button type="button" id="btnWizLoadSample" class="btn btn-outline">Uji Pakai Contoh Foto LJK Kunci</button>
+          <button type="button" id="btnWizManualSections" class="btn btn-secondary">Susun Bagian Soal Manual (Offline)</button>
+        </div>
+      </div>
+
+      <div id="wizStep2" style="display:none">
+        <div class="empty-state-box">
+          <strong>Sedang membaca struktur bagian soal &amp; mengekstrak seluruh kunci jawaban objektif...</strong>
+          <p class="hint-text">Mohon tunggu sebentar.</p>
+        </div>
+      </div>
+
+      <div id="wizStep3" style="display:none">
+        <div id="wizSummaryBanner" class="active-exam-meta"></div>
+        <div class="metrics-grid metrics-3">
+          <div class="metric-card compact"><span class="metric-label">Kunci Objektif Otomatis</span><strong class="metric-val text-green" id="wizCountObjAuto">0 / 0</strong></div>
+          <div class="metric-card compact"><span class="metric-label">Perlu Dicek / Ragu</span><strong class="metric-val" id="wizCountUncertain">0</strong></div>
+          <div class="metric-card compact"><span class="metric-label">Isian / Uraian</span><strong class="metric-val" id="wizCountNonObj">0</strong></div>
+        </div>
+
+        <div class="wiz-meta-wrap">
+          <img id="wizPhotoThumb" class="wiz-thumb" alt="Foto Kunci LJK" />
+          <div class="form-grid-3" style="flex:1">
+            <div><label class="lbl" for="wizMetaJudul">Nama Template / Ujian</label><input id="wizMetaJudul" class="input" /></div>
+            <div><label class="lbl" for="wizMetaMapel">Mata Pelajaran</label><input id="wizMetaMapel" class="input" /></div>
+            <div><label class="lbl" for="wizMetaKktp">Batas KKTP</label><input id="wizMetaKktp" type="number" class="input" value="75" /></div>
+          </div>
+        </div>
+
+        <div class="card-head" style="margin-top:10px">
+          <h4 style="margin:0">Struktur Bagian Soal</h4>
+          <button type="button" id="btnWizAddSection" class="btn btn-sm btn-secondary">+ Tambah Bagian</button>
+        </div>
+        <div id="wizSectionsBox" class="wiz-sections-box"></div>
+
+        <h4 style="margin:12px 0 6px">Ringkasan Kunci Jawaban Objektif (Otomatis Terisi — Klik untuk Ubah)</h4>
+        <div id="wizObjKeysBox" class="touch-grid"></div>
+
+        <h4 style="margin:12px 0 6px">Lengkapi Kunci Isian Singkat &amp; Rubrik Uraian</h4>
+        <div id="wizNonObjKeysBox" class="wiz-nonobj-box"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btnWizBackStep1" class="btn btn-secondary">Foto Ulang</button>
+          <button type="button" id="btnWizSaveTemplate" class="btn btn-primary">Simpan Template &amp; Kunci</button>
+          <button type="button" id="btnWizSaveAndScan" class="btn btn-success">Simpan &amp; Lanjut Scan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/students-seed.js"></script>
+  <script src="./js/db.js"></script>
+  <script src="./js/android-bridge.js"></script>
+  <script src="./js/omr-engine.js"></script>
+  <script src="./js/psychometrics.js"></script>
+  <script src="./js/ljk-generator.js"></script>
+  <script src="./js/exporter.js"></script>
+  <script src="./js/photo-wizard.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
